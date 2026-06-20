@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  jupyter:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: csci503_jupyter
+    ports:
+      - "8888:8888"
+    volumes:
+      - ../notebooks:/project/notebooks
+      - ../images:/project/images
+    env_file:
+      - ../.env
+    restart: unless-stopped
